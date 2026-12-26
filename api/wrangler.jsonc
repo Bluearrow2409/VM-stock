@@ -1,0 +1,18 @@
+{
+  "name": "vm-stock-api",
+  "main": "src/index.js",
+  "compatibility_date": "2025-03-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vm-stock-db",
+      "database_id": "9c202106-58ff-4ec0-b6f3-0a18de8e2403"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "ENV_KV",
+      "id": "8bd5b248d4bd40a1bd737495cac6a679"
+    }
+  ]
+}
