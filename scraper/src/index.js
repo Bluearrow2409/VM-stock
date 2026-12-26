@@ -154,7 +154,7 @@ async function ensureMonthlySheet(accessToken, sheetId, tabName) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        values: [["Thời gian cào (VN)", "Ngày đăng", "Phân loại", "Nguồn", "Tiêu đề", "Link"]],
+        values: [["STT", "Tiêu đề", "Phân loại", "Nguồn", "Link", "Thời gian đăng"]],
       }),
     }
   );
@@ -173,6 +173,18 @@ async function appendRowsToSheet(accessToken, sheetId, tabName, rows) {
       body: JSON.stringify({ values: rows }),
     }
   );
+}
+
+function formatVnDate(dateStr) {
+  const d = new Date(dateStr || Date.now());
+  if (isNaN(d.getTime())) return String(dateStr || "");
+  const vn = new Date(d.getTime() + 7 * 3600 * 1000);
+  const dd = String(vn.getUTCDate()).padStart(2, "0");
+  const mm = String(vn.getUTCMonth() + 1).padStart(2, "0");
+  const yyyy = vn.getUTCFullYear();
+  const hh = String(vn.getUTCHours()).padStart(2, "0");
+  const min = String(vn.getUTCMinutes()).padStart(2, "0");
+  return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
 }
 
 function getVnTimeParts() {
@@ -212,12 +224,12 @@ async function scrapeNewsAndSyncSheet(env) {
 
     if (info.meta?.changes > 0) {
       newRowsForSheet.push([
-        vnTimestamp,
-        item.pub_date,
+        "=ROW()-1",
+        item.title,
         item.category,
         item.source,
-        item.title,
         item.link,
+        formatVnDate(item.pub_date),
       ]);
     }
   }
